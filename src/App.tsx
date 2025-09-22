@@ -1,11 +1,11 @@
 import React, { useEffect, useRef } from 'react';
-import { MessageCircle, AlertCircle, X } from 'lucide-react';
+import { MessageCircle } from 'lucide-react';
 import { ChatMessage } from './components/ChatMessage';
 import { ChatInput } from './components/ChatInput';
 import { useChat } from './hooks/useChat';
 
 function App() {
-  const { messages, isLoading, error, sendMessage, clearError } = useChat();
+  const { messages, isLoading, sendMessage } = useChat();
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   const scrollToBottom = () => {
@@ -26,8 +26,8 @@ function App() {
               <MessageCircle className="w-6 h-6 text-blue-600" />
             </div>
             <div>
-              <h1 className="text-xl font-semibold text-gray-900">AI Assistant Chat</h1>
-              <p className="text-sm text-gray-600">Chat met jouw OpenAI Assistant</p>
+              <h1 className="text-xl font-semibold text-gray-900">Eenvoudige Chatbot</h1>
+              <p className="text-sm text-gray-600">Chat met de AI Assistant</p>
             </div>
           </div>
         </div>
@@ -35,31 +35,13 @@ function App() {
 
       {/* Chat Container */}
       <div className="flex-1 flex flex-col max-w-4xl mx-auto w-full bg-white shadow-sm">
-        {/* Error Banner */}
-        {error && (
-          <div className="bg-red-50 border-l-4 border-red-400 p-4 m-4 rounded">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center">
-                <AlertCircle className="w-5 h-5 text-red-400 mr-2" />
-                <span className="text-red-700">{error}</span>
-              </div>
-              <button
-                onClick={clearError}
-                className="text-red-400 hover:text-red-600"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-          </div>
-        )}
-
         {/* Messages */}
         <div className="flex-1 overflow-y-auto">
           {messages.length === 0 && (
             <div className="flex items-center justify-center h-full text-gray-500">
               <div className="text-center">
                 <MessageCircle className="w-12 h-12 mx-auto mb-4 text-gray-400" />
-                <p>Begin een gesprek met je AI Assistant</p>
+                <p>Begin een gesprek</p>
               </div>
             </div>
           )}
@@ -88,7 +70,7 @@ function App() {
                     <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0.1s' }}></div>
                     <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
                   </div>
-                  <span className="text-sm">Aan het typen...</span>
+                  <span className="text-sm">Bezig...</span>
                 </div>
               </div>
             </div>

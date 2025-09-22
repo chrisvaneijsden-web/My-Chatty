@@ -1,4 +1,4 @@
-class OpenAIService {
+export class OpenAIService {
   private apiKey: string;
   private assistantId: string;
   private baseUrl = 'https://api.openai.com/v1';
@@ -6,10 +6,6 @@ class OpenAIService {
   constructor() {
     this.apiKey = import.meta.env.VITE_OPENAI_API_KEY;
     this.assistantId = import.meta.env.VITE_OPENAI_ASSISTANT_ID;
-    
-    if (!this.apiKey || !this.assistantId) {
-      throw new Error('OpenAI API key en Assistant ID zijn vereist');
-    }
   }
 
   private async fetchAPI(endpoint: string, options: RequestInit = {}) {
@@ -86,6 +82,3 @@ class OpenAIService {
       throw new Error('Assistant run failed');
     }
   }
-}
-
-export const openAI = new OpenAIService();

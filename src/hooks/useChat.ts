@@ -1,5 +1,5 @@
 import { useState, useCallback, useRef, useEffect } from 'react';
-import { openAI } from '../services/openai';
+import { OpenAIService } from '../services/openai';
 
 interface Message {
   id: string;
@@ -11,8 +11,8 @@ interface Message {
 export const useChat = () => {
   const [messages, setMessages] = useState<Message[]>([]);
   const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
   const threadIdRef = useRef<string | null>(null);
+  const openAI = new OpenAIService();
 
   const initializeThread = useCallback(async () => {
     try {
@@ -20,7 +20,6 @@ export const useChat = () => {
         threadIdRef.current = await openAI.createThread();
       }
     } catch (err) {
-      setError('Fout bij het initialiseren van de chat');
       console.error('Thread creation error:', err);
     }
   }, []);
@@ -44,22 +43,13 @@ export const useChat = () => {
 
     setMessages(prev => [...prev, userMessage]);
     setIsLoading(true);
-    setError(null);
 
     try {
-      // Voeg bericht toe aan thread
       await openAI.addMessage(threadIdRef.current, content);
-      
-      // Start assistant run
       const runId = await openAI.runAssistant(threadIdRef.current);
-      
-      // Wacht tot completion
       await openAI.waitForCompletion(threadIdRef.current, runId);
-      
-      // Haal berichten op
       const threadMessages = await openAI.getMessages(threadIdRef.current);
-      
-      // Vind het laatste assistant bericht
+
       const latestAssistantMessage = threadMessages
         .filter(msg => msg.role === 'assistant')
         .sort((a, b) => b.created_at - a.created_at)[0];
@@ -75,22 +65,15 @@ export const useChat = () => {
         setMessages(prev => [...prev, assistantMessage]);
       }
     } catch (err) {
-      setError('Fout bij het versturen van bericht');
       console.error('Message send error:', err);
     } finally {
       setIsLoading(false);
     }
   }, [initializeThread]);
 
-  const clearError = useCallback(() => {
-    setError(null);
-  }, []);
-
   return {
     messages,
     isLoading,
-    error,
     sendMessage,
-    clearError,
   };
 };
