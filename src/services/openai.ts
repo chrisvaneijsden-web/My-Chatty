@@ -82,3 +82,4 @@ export class OpenAIService {
       throw new Error('Assistant run failed');
     }
   }
+}
